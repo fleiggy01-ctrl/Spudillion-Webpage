@@ -10,7 +10,7 @@ are not served under this domain; the Spudillion game is deliberately not playab
 - `CNAME`: the custom domain
 - Add `app-ads.txt` here once AdMob is set up (it must be at the domain root).
 
-(c) 2025 Busted Plugger Studios. All rights reserved.
+(c) 2026 Busted Plugger Studios. All rights reserved.
 
 When you change an image in `assets/`, bump the `?v=` number on its `src` in `index.html`.
 Browsers keep files for up to 10 minutes, so without that phones can show the old image.
