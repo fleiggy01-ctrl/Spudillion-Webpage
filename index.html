@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Busted Plugger Studios</title>
+  <meta name="description" content="Busted Plugger Studios is an independent game studio. Our first game, Spudillion, a cozy pixel-art idle farming game, is coming soon to Google Play.">
+  <meta property="og:title" content="Busted Plugger Studios">
+  <meta property="og:description" content="Independent games. Spudillion, from humble spud to potato empire, is coming soon to Google Play.">
+  <meta property="og:image" content="https://bustedpluggerstudios.com/assets/spudillion-banner.png">
+  <link rel="icon" href="assets/spudillion-icon.png">
+  <style>
+    :root { color-scheme: only light; --outline: #2a1a10; --wood: #c47a3a; --wood-l: #e8a858; --wood-d: #8a4a1e; --wood-dd: #5a2e10;
+      --parch: #f8dca0; --parch-l: #fff0c8; --parch-d: #e8c07a; --ink: #4a2a12; --ink-dim: #8a6040; --green: #5cb83c;
+      --notch: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px); }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); font: 600 16px/1.55 "Trebuchet MS", system-ui, sans-serif;
+      background: repeating-linear-gradient(0deg, transparent 0 9px, rgba(0,0,0,.14) 9px 10px, transparent 10px 11px), var(--wood-dd); }
+    .px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+    header { text-align: center; padding: 40px 16px 8px; background: linear-gradient(#7ec8f0, #bfe6f5 70%, #5fa341 70%, #5fa341); box-shadow: 0 4px 0 var(--outline); }
+    header .px { width: min(88vw, 485px); height: auto; margin: 0 auto 26px; }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 16px 40px; }
+    .heading { width: min(60vw, 220px); height: auto; margin: 8px auto 18px; }
+    .card { background: var(--parch); clip-path: var(--notch); padding: 18px;
+      box-shadow: inset 0 0 0 3px var(--outline), inset 0 0 0 7px var(--wood), inset 0 0 0 9px var(--wood-d), inset 0 0 0 11px var(--outline); }
+    .card-inner { padding: 10px; }
+    .banner { width: 100%; height: auto; clip-path: var(--notch); box-shadow: 0 0 0 3px var(--outline); }
+    .game { display: flex; gap: 16px; align-items: center; margin: 16px 0 6px; }
+    .game .icon { width: 80px; height: 80px; flex: none; clip-path: var(--notch); }
+    h2 { margin: 0; font-size: 26px; }
+    .tagline { margin: 2px 0 0; color: var(--ink-dim); }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+    .shots img { width: 100%; height: auto; clip-path: var(--notch); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+    .actions { justify-content: center; margin: 18px 0 6px; }
+    .soon-sign { width: min(80vw, 339px); height: auto; }
+    .about { margin-top: 26px; }
+    footer { text-align: center; color: #fff3dc; padding: 10px 16px 36px; font-size: 14px; }
+    footer a, .card a { color: inherit; }
+    .links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+    @media (max-width: 560px) { .game .icon { width: 64px; height: 64px; } h2 { font-size: 22px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="px" src="assets/studio-sign.png" alt="Busted Plugger Studios" width="485" height="155">
+  </header>
+
+  <main>
+    <img class="px heading" src="assets/our-games.png" alt="Our games" width="220" height="44">
+
+    <article class="card">
+      <div class="card-inner">
+        <img class="px banner" src="assets/spudillion-banner.png" alt="Spudillion: a pixel farm with potato fields, a farmhouse, a farmer, cows, sheep and chickens" width="1024" height="500">
+        <div class="game">
+          <img class="px icon" src="assets/spudillion-icon.png" alt="" width="80" height="80">
+          <div>
+            <h2>Spudillion</h2>
+            <p class="tagline">From humble spud to potato empire</p>
+          </div>
+        </div>
+        <p>A relaxing pixel-art idle game about pulling potatoes out of the ground. Tap to dig, haul your basket to the storehouse, buy tools that pick for you, dress up your farmer and unlock endless farms, each with a farmhouse that gets a little nicer as you grow.</p>
+        <div class="shots">
+          <img src="assets/spudillion-farm.png" alt="The potato field with the farmer, farmhouse and animals" loading="lazy" width="1080" height="1920">
+          <img src="assets/spudillion-tools.png" alt="The Tools shop" loading="lazy" width="1080" height="1920">
+          <img src="assets/spudillion-look.png" alt="The farmer creator" loading="lazy" width="1080" height="1920">
+        </div>
+        <div class="actions">
+          <img class="px soon-sign" src="assets/coming-soon.png" alt="Coming soon to Google Play Store" width="339" height="93">
+        </div>
+        <p><a href="/spudillion/privacy.html">Spudillion privacy policy</a></p>
+      </div>
+    </article>
+
+    <section class="card about">
+      <div class="card-inner">
+        <h2>About the studio</h2>
+        <p>Busted Plugger Studios is an independent game studio making cozy, easy-to-pick-up games with hand-drawn pixel art.</p>
+        <p>Contact us: <a href="mailto:support@bustedpluggerstudios.com">support@bustedpluggerstudios.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="links"><a href="/spudillion/privacy.html">Spudillion privacy policy</a><a href="mailto:support@bustedpluggerstudios.com">Contact</a></div>
+    &copy; 2025 Busted Plugger Studios. All rights reserved.
+  </footer>
+</body>
+</html>
