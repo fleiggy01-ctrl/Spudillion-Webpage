@@ -6,7 +6,7 @@ are not served under this domain; the Spudillion game is deliberately not playab
 
 - `index.html`: studio page (pure HTML/CSS, no build step)
 - `spudillion/privacy.html`: Spudillion privacy policy (linked from the Play listing and the app)
-- `assets/`: pixel art and screenshots (from the Spudillion repo's `store/` folder)
+- `assets/`: pixel art and screenshots (copies of the Spudillion repo's `store/screenshot-*.png`: farm 01, weather 02, tools 03, look 04, house 05, daily 07)
 - `CNAME`: the custom domain
 - Add `app-ads.txt` here once AdMob is set up (it must be at the domain root).
 
