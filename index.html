@@ -40,8 +40,20 @@
     .video video { display: block; width: 100%; height: auto; background: #2a1a10; clip-path: var(--notch); }
     footer { text-align: center; color: #fff3dc; padding: 10px 16px 36px; font-size: 14px; }
     footer a, .card a { color: inherit; }
-    .links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
-    @media (max-width: 560px) { .game .icon { width: 64px; height: 64px; } h2 { font-size: 22px; } .shots { grid-template-columns: repeat(2, 1fr); } }
+    /* one tab per game */
+    .tabs { display: flex; gap: 10px; justify-content: center; margin: 0 0 14px; }
+    .tab { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border: 0; cursor: pointer;
+      font: 700 18px/1.1 "Trebuchet MS", system-ui, sans-serif; color: var(--parch-l); background: var(--wood-d); clip-path: var(--notch);
+      box-shadow: inset 0 0 0 3px var(--outline), inset 0 -4px 0 3px var(--wood-dd); }
+    .tab img { width: 36px; height: 36px; clip-path: var(--notch); }
+    .tab[aria-selected="true"] { color: var(--ink); background: var(--parch); box-shadow: inset 0 0 0 3px var(--outline), inset 0 0 0 6px var(--wood-l); }
+    .tab:focus-visible { outline: 3px solid var(--parch-l); outline-offset: 2px; }
+    .tabs[hidden], [role="tabpanel"][hidden] { display: none; }
+    .js .egg { margin-top: 0; }
+    .game-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 14px 0 0; padding-top: 12px; border-top: 3px dashed var(--parch-d); }
+    .game-links a { padding: 6px 14px; background: var(--parch-l); clip-path: var(--notch); box-shadow: inset 0 0 0 2px var(--wood-d); text-decoration: none; }
+    .game-links a:hover { text-decoration: underline; }
+    @media (max-width: 560px) { .game .icon { width: 64px; height: 64px; } h2 { font-size: 22px; } .shots { grid-template-columns: repeat(2, 1fr); } .tab { font-size: 16px; padding: 6px 12px 6px 8px; } .tab img { width: 30px; height: 30px; } }
   </style>
 </head>
 <body>
@@ -51,8 +63,12 @@
 
   <main>
     <img class="px heading" src="assets/our-games.png?v=3" alt="Our games" width="220" height="44">
+    <div class="tabs" role="tablist" aria-label="Our games" hidden>
+      <button class="tab" role="tab" id="tab-spudillion" aria-controls="spudillion" aria-selected="true"><img class="px" src="assets/spudillion-icon.png?v=3" alt="">Spudillion</button>
+      <button class="tab" role="tab" id="tab-eggstillion" aria-controls="eggstillion" aria-selected="false" tabindex="-1"><img class="px" src="assets/eggstillion-icon.png?v=7" alt="">Eggstillion</button>
+    </div>
 
-    <article class="card">
+    <article class="card" id="spudillion" role="tabpanel" aria-labelledby="tab-spudillion">
       <div class="card-inner">
         <img class="px banner" src="assets/spudillion-banner.png?v=4" alt="Spudillion: a pixel farm with potato fields, a farmhouse, a farmer, cows, sheep and chickens" width="1024" height="500">
         <div class="game">
@@ -64,8 +80,8 @@
         </div>
         <p>A relaxing pixel-art idle game about pulling potatoes out of the ground. Tap to dig, haul your basket to the storehouse, buy tools that pick for you, dress up your farmer and unlock endless farms, each with a farmhouse that gets a little nicer as you grow.</p>
         <div class="video">
-          <video src="assets/spudillion-gameplay.webm?v=2" poster="assets/spudillion-video-poster.jpg?v=1" controls muted loop playsinline preload="none" width="1080" height="1920"
-            aria-label="Gameplay video: digging, hauling, a travelling merchant, buying tools, dressing up, a new farm and night falling"></video>
+          <video src="assets/spudillion-gameplay.webm?v=3" poster="assets/spudillion-video-poster.jpg?v=2" controls loop playsinline preload="none" width="1080" height="1920"
+            aria-label="Gameplay video with music and sound: digging, hauling, a travelling merchant, buying tools, dressing up, a new farm and night falling"></video>
         </div>
         <div class="shots">
           <img src="assets/spudillion-farm.png?v=6" alt="Tap to dig, haul your basket to sell: the potato field with the farmer and farmhouse" loading="lazy" width="1080" height="1920">
@@ -78,11 +94,11 @@
         <div class="actions">
           <img class="px soon-sign" src="assets/coming-soon.png?v=3" alt="Coming soon to Google Play Store" width="339" height="81">
         </div>
-        <p><a href="/spudillion/help.html">Help and questions</a> &middot; <a href="/spudillion/privacy.html">Privacy policy</a></p>
+        <nav class="game-links" aria-label="Spudillion help and privacy"><a href="/spudillion/help.html">Spudillion help and questions</a><a href="/spudillion/privacy.html">Spudillion privacy policy</a></nav>
       </div>
     </article>
 
-    <article class="card egg">
+    <article class="card egg" id="eggstillion" role="tabpanel" aria-labelledby="tab-eggstillion">
       <div class="card-inner">
         <img class="px banner" src="assets/eggstillion-banner.png?v=2" alt="Eggstillion: a busy pixel farm with a farmhouse, four chicken coops with gadgets, a rooster, sheep and a flock of hens" width="1024" height="500" loading="lazy">
         <div class="game">
@@ -94,8 +110,8 @@
         </div>
         <p>A cozy pixel-art idle game about chickens and their eggs. Tap the farmhouse to hatch chicks, fill your coops, collect the eggs and build a flock across a hundred farms, with a rooster you can dress up however you like.</p>
         <div class="video">
-          <video src="assets/eggstillion-gameplay.webm?v=2" poster="assets/eggstillion-video-poster.jpg?v=1" controls muted loop playsinline preload="none" width="1080" height="1920"
-            aria-label="Gameplay video: hatching chickens, collecting eggs, upgrading a coop, dressing up the rooster, coop gadgets, night falling and a new farm"></video>
+          <video src="assets/eggstillion-gameplay.webm?v=3" poster="assets/eggstillion-video-poster.jpg?v=2" controls loop playsinline preload="none" width="1080" height="1920"
+            aria-label="Gameplay video with music and sound: hatching chickens, collecting eggs, upgrading a coop, dressing up the rooster, coop gadgets, night falling and a new farm"></video>
         </div>
         <div class="shots">
           <img src="assets/eggstillion-farm.png?v=2" alt="Tap to hatch, collect the eggs: the farmhouse, six coops and chickens walking to their coop" loading="lazy" width="1080" height="1920">
@@ -108,7 +124,7 @@
         <div class="actions">
           <img class="px soon-sign" src="assets/coming-soon.png?v=3" alt="Coming soon to Google Play Store" width="339" height="81">
         </div>
-        <p><a href="/eggstillion/help.html">Help and questions</a> &middot; <a href="/eggstillion/privacy.html">Privacy policy</a></p>
+        <nav class="game-links" aria-label="Eggstillion help and privacy"><a href="/eggstillion/help.html">Eggstillion help and questions</a><a href="/eggstillion/privacy.html">Eggstillion privacy policy</a></nav>
       </div>
     </article>
 
@@ -122,8 +138,37 @@
   </main>
 
   <footer>
-    <div class="links"><a href="/spudillion/help.html">Spudillion help</a><a href="/spudillion/privacy.html">Spudillion privacy policy</a><a href="/eggstillion/help.html">Eggstillion help</a><a href="/eggstillion/privacy.html">Eggstillion privacy policy</a><a href="mailto:support@bustedpluggerstudios.com">Contact</a></div>
     &copy; 2026 Busted Plugger Studios. All rights reserved.
   </footer>
+  <script>
+    // Game tabs. Spudillion opens first; /#eggstillion opens Eggstillion. Without JavaScript both games simply show one after the other.
+    (function () {
+      var tabs = [].slice.call(document.querySelectorAll('.tab')), bar = document.querySelector('.tabs');
+      document.documentElement.classList.add('js');
+      bar.hidden = false;
+      function show(id, focus) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('aria-controls') === id, panel = document.getElementById(t.getAttribute('aria-controls'));
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          panel.hidden = !on;
+          if (!on) panel.querySelectorAll('video').forEach(function (v) { v.pause(); });
+          if (on && focus) t.focus();
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { var id = t.getAttribute('aria-controls'); show(id); history.replaceState(null, '', id === 'spudillion' ? location.pathname : '#' + id); });
+        t.addEventListener('keydown', function (e) {
+          var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!k) return;
+          e.preventDefault();
+          var n = tabs[(i + k + tabs.length) % tabs.length]; n.click(); n.focus();
+        });
+      });
+      function fromHash() { show(location.hash === '#eggstillion' ? 'eggstillion' : 'spudillion'); }
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
 </body>
 </html>
